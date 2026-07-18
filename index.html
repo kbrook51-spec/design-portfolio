@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keiana Brooks — Senior Designer</title>
+<meta name="description" content="Keiana Brooks — Senior Designer. Visual systems for broadcast, digital product, and brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0c0b;
+    --panel:#161614;
+    --panel-2:#1e1e1b;
+    --paper:#ece9e0;
+    --paper-dim:#9c9a90;
+    --steel:#716f66;
+    --signal:#e1281d;
+    --amber:#c99a3e;
+    --line: rgba(236,233,224,0.12);
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'Space Mono', monospace;
+    --maxw: 1240px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+
+  ::selection{ background:var(--signal); color:var(--ink); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(12,12,11,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:18px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.01em;
+    text-decoration:none;
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .nav-links a{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--paper-dim);
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--paper); }
+
+  .tally{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--paper-dim);
+  }
+  .tally-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 8px 1px rgba(225,40,29,0.7);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.35; }
+  }
+  #clock{ color:var(--paper); font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce){
+    .tally-dot{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-20%; right:-10%;
+    width:640px; height:640px;
+    background: radial-gradient(circle, rgba(225,40,29,0.10) 0%, rgba(225,40,29,0) 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:28px;
+  }
+  .hero-eyebrow .rule{ width:44px; height:1px; background:var(--line); }
+
+  h1.hero-title{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:clamp(48px, 8vw, 108px);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    margin:0 0 32px;
+    max-width:15ch;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--amber);
+  }
+  .hero-sub{
+    max-width:52ch;
+    font-size:19px;
+    line-height:1.6;
+    color:#c8c5ba;
+    margin:0 0 8px;
+  }
+  .hero-meta{
+    margin-top:52px;
+    display:flex;
+    gap:56px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{ font-family:var(--font-mono); }
+  .hero-meta .num{
+    font-size:28px;
+    color:var(--paper);
+    display:block;
+  }
+  .hero-meta .lbl{
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:14px 0;
+  }
+  .ticker-track{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    color:var(--paper-dim);
+    animation: scroll-left 34s linear infinite;
+  }
+  .ticker-track span{ margin:0 28px; }
+  .ticker-track span.hl{ color:var(--signal); }
+  @keyframes scroll-left{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation:none; }
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding:140px 0; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:80px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+  }
+  h2.section-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(32px,4vw,52px);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .section-head .eyebrow{ text-align:right; }
+
+  /* ---------- WORK ---------- */
+  .reel{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .reel:last-child{ border-bottom:none; }
+  .reel.reverse{ grid-template-columns: 1.1fr 0.9fr; }
+  .reel.reverse .reel-media{ order:2; }
+  .reel.reverse .reel-copy{ order:1; }
+
+  .reel-media{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px;
+  }
+  .reel-media img{ border-radius:1px; }
+  .reel-media.gallery{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .reel-media.gallery img{ width:100%; }
+
+  .reel-media.gallery-6{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+  }
+  .reel-media.gallery-6 .thumb{
+    aspect-ratio:1/1;
+    overflow:hidden;
+    border-radius:1px;
+    background:var(--panel-2);
+  }
+  .reel-media.gallery-6 .thumb img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 15%;
+    transition:transform .4s ease;
+  }
+  .reel-media.gallery-6 .thumb:hover img{ transform:scale(1.05); }
+  .reel-media.gallery-6 .thumb.thumb-wide{
+    grid-column: 1 / -1;
+    aspect-ratio: 2.85 / 1;
+  }
+  @media (max-width:860px){
+    .reel-media.gallery-6{ grid-template-columns:repeat(2, 1fr); }
+    .reel-media.gallery-6 .thumb.thumb-wide{ grid-column: 1 / -1; }
+  }
+
+  .reel-tag{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--signal);
+    letter-spacing:0.08em;
+    margin-bottom:18px;
+    display:block;
+  }
+  h3.reel-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(26px,3vw,38px);
+    margin:0 0 8px;
+    letter-spacing:-0.005em;
+  }
+  .reel-role{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--amber);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:block;
+  }
+  .reel-copy p{
+    color:#c8c5ba;
+    font-size:16px;
+    line-height:1.7;
+    max-width:56ch;
+    margin:0 0 22px;
+  }
+  .reel-stats{
+    display:flex;
+    gap:36px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .reel-stats div{ font-family:var(--font-mono); }
+  .reel-stats .num{ font-size:22px; color:var(--paper); display:block; }
+  .reel-stats .lbl{ font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--paper-dim); }
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:56px;
+  }
+  .process-copy p{
+    color:#c8c5ba;
+    font-size:17px;
+    line-height:1.75;
+    max-width:56ch;
+  }
+  .process-list{
+    list-style:none;
+    margin:32px 0 0; padding:0;
+    border-top:1px solid var(--line);
+  }
+  .process-list li{
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns: 90px 1fr;
+    gap:20px;
+    align-items:baseline;
+  }
+  .process-list .pl-code{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--amber);
+  }
+  .process-list .pl-text{
+    font-size:15px;
+    color:#c8c5ba;
+  }
+  .process-quote{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:36px;
+    border-radius:2px;
+  }
+  .process-quote p{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    line-height:1.5;
+    color:var(--paper);
+    margin:0;
+  }
+  .process-quote .attrib{
+    display:block;
+    margin-top:20px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    font-style:normal;
+  }
+
+  /* ---------- POV ---------- */
+  .pov-head{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:clamp(32px,5vw,58px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin:0 0 40px;
+    max-width:18ch;
+  }
+  .pov-body{
+    font-size:18px;
+    line-height:1.75;
+    color:#c8c5ba;
+    max-width:68ch;
+    margin:0 0 64px;
+  }
+  .pov-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    padding:44px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .pov-grid h4{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin:0 0 18px;
+  }
+  .pov-grid ul{ list-style:none; margin:0; padding:0; }
+  .pov-grid li{
+    font-size:15px;
+    line-height:1.6;
+    color:#c8c5ba;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .pov-grid > div:last-child h4{ color:var(--amber); }
+  .pov-close{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    color:var(--paper);
+    max-width:44ch;
+    line-height:1.5;
+    margin:44px 0 0;
+  }
+
+  @media (max-width:860px){
+    .pov-grid{ grid-template-columns:1fr; gap:36px; }
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap:80px;
+  }
+  .about-bio p{
+    font-size:19px;
+    line-height:1.75;
+    color:#dcd9cf;
+    max-width:60ch;
+    margin:0 0 24px;
+  }
+  .about-philosophy{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:24px;
+    color:var(--amber);
+    max-width:38ch;
+    line-height:1.4;
+    margin:36px 0 0;
+  }
+  .skills-block + .skills-block{ margin-top:36px; }
+  .skills-block h4{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin:0 0 14px;
+  }
+  .skills-block ul{
+    list-style:none; margin:0; padding:0;
+  }
+  .skills-block li{
+    font-size:14.5px;
+    color:#c8c5ba;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding:120px 0 60px;
+    border-top:1px solid var(--line);
+  }
+  .contact-title{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:clamp(40px,7vw,84px);
+    line-height:1;
+    letter-spacing:-0.01em;
+    margin:0 0 40px;
+  }
+  .contact-title a{ text-decoration:none; border-bottom:2px solid var(--signal); }
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:80px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .contact-links{ display:flex; gap:28px; }
+  .contact-links a{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--paper-dim);
+  }
+  .contact-links a:hover{ color:var(--paper); }
+  .copyright{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--steel);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .wrap{ padding:0 22px; }
+    .nav-inner{ padding:16px 22px; }
+    .nav-links{ display:none; }
+    .hero{ padding:140px 0 48px; }
+    section{ padding:88px 0; }
+    .reel, .reel.reverse{
+      grid-template-columns: 1fr;
+      gap:32px;
+    }
+    .reel.reverse .reel-media{ order:1; }
+    .reel.reverse .reel-copy{ order:2; }
+    .reel-media.gallery{ grid-template-columns:1fr 1fr; }
+    .process-grid, .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .hero-meta{ gap:32px; }
+    .section-head{ flex-direction:column; align-items:flex-start; gap:12px; }
+    .section-head .eyebrow{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">Keiana Brooks</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pov">POV</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tally">
+      <span class="tally-dot" aria-hidden="true"></span>
+      ON AIR — <span id="clock">00:00:00</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">
+        <span class="rule"></span>
+        <span class="eyebrow">Senior Designer — Broadcast &amp; Digital Product</span>
+      </div>
+      <h1 class="hero-title">Systems that hold <em>under pressure.</em></h1>
+      <p class="hero-sub">I build visual systems for live broadcast, digital product, and brand — designed to stay consistent when the room is moving fast and the team is more than one person.</p>
+      <div class="hero-meta">
+        <div><span class="num">06+</span><span class="lbl">Years Leading Design</span></div>
+        <div><span class="num">15</span><span class="lbl">Visuals Shipped Daily</span></div>
+        <div><span class="num">03</span><span class="lbl">Designers Directed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" role="presentation">
+    <div class="ticker-track">
+      <span class="hl">LIVE</span><span>BRAND SYSTEMS</span><span>EDITORIAL GRAPHICS</span><span class="hl">LIVE</span><span>DIGITAL PRODUCT</span><span>TEAM LEADERSHIP</span><span class="hl">LIVE</span><span>AI-ASSISTED WORKFLOWS</span><span>SCALABLE TEMPLATE SYSTEMS</span>
+      <span class="hl">LIVE</span><span>BRAND SYSTEMS</span><span>EDITORIAL GRAPHICS</span><span class="hl">LIVE</span><span>DIGITAL PRODUCT</span><span>TEAM LEADERSHIP</span><span class="hl">LIVE</span><span>AI-ASSISTED WORKFLOWS</span><span>SCALABLE TEMPLATE SYSTEMS</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Selected Work</h2>
+        <span class="eyebrow">Reel 01 – 04</span>
+      </div>
+
+      <!-- Reel 01 -->
+      <div class="reel">
+        <div class="reel-media gallery-6">
+          <div class="thumb thumb-wide" style="aspect-ratio:16/9;"><img src="img/wnba_opening_night.png" alt="WNBA Opening Night broadcast graphic"></div>
+          <div class="thumb"><img src="img/USA_VS_AUSTRALIA.png" alt="USA vs Australia FIFA World Cup matchup graphic"></div>
+          <div class="thumb"><img src="img/usmnt_vs_paraguay2.png" alt="USMNT vs Paraguay tonight matchup graphic"></div>
+          <div class="thumb"><img src="img/nba_finals_game_4.png" alt="2026 NBA Finals Game 4 broadcast graphic"></div>
+          <div class="thumb"><img src="img/mich_neb_side_.png" alt="Michigan at Nebraska college football matchup graphic"></div>
+          <div class="thumb"><img src="img/indiana_natty_bound.png" alt="Indiana Hoosiers Natty Bound College Football Playoff graphic"></div>
+          <div class="thumb"><img src="img/scf_game_4_car-vgk.png" alt="Stanley Cup Final Game 4 broadcast graphic"></div>
+          <div class="thumb thumb-wide" style="aspect-ratio:2.1375/1;"><img src="img/chaotic_cavs.png" alt="Chaotic Cavaliers Summer editorial broadcast graphic"></div>
+        </div>
+        <div class="reel-copy">
+          <span class="reel-tag">Reel 01 — Live Broadcast Graphics</span>
+          <h3 class="reel-title">Live Editorial Graphics System</h3>
+          <span class="reel-role">Real-time visual storytelling · National daily broadcast</span>
+          <p>A modular graphics system engineered for continuous, same-day turnaround — up to 15 data-driven visuals daily, each carrying narrative weight without slowing the pace of the show. A condensed, high-contrast typeface held legibility at broadcast compression and small-screen scale alike; a two-tier color system kept hierarchy legible without leaning on decoration.</p>
+          <p>Grid logic stayed consistent across dozens of graphic moments — stat cards, name plates, transitions — so viewers parsed new information instantly, without relearning the visual language mid-broadcast.</p>
+          <div class="reel-stats">
+            <div><span class="num">15/day</span><span class="lbl">Visuals in Production</span></div>
+            <div><span class="num">0</span><span class="lbl">Margin for Error, Live</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel 02 -->
+      <div class="reel reverse">
+        <div class="reel-media gallery-6">
+          <div class="thumb thumb-wide" style="aspect-ratio:2.1375/1;"><img src="img/jaguars_broncos.png" alt="Jaguars at Broncos matchup graphic"></div>
+          <div class="thumb thumb-wide" style="aspect-ratio:2.1375/1;"><img src="img/WEEK_17_nfl_sched.png" alt="Week 17 NFL games schedule graphic with all team matchup logos"></div>
+          <div class="thumb"><img src="img/pr_12_30.png" alt="Power rankings graphic with team logo ranking list"></div>
+          <div class="thumb"><img src="img/best_bet_2_4.png" alt="Best bet records leaderboard graphic"></div>
+          <div class="thumb"><img src="img/ATS_RECORDS_2_4.png" alt="Against the spread records graphic with analyst headshots"></div>
+        </div>
+        <div class="reel-copy">
+          <span class="reel-tag">Reel 02 — Brand Governance</span>
+          <h3 class="reel-title">Cross-Platform Brand Toolkit</h3>
+          <span class="reel-role">Brand extension system · Major sports league</span>
+          <p>This project meant designing the rules a brand follows across contexts I couldn't always predict — different shows, platforms, and contributors pulling from the same visual language. A strict typographic hierarchy and locked color system paired with a flexible grid, accommodating everything from a full-bleed graphics package to a single social card.</p>
+          <p>The real craft challenge was governance: enough structure to prevent brand drift across a decentralized production environment, flexible enough that daily teams could use it without friction.</p>
+          <div class="reel-stats">
+            <div><span class="num">40+</span><span class="lbl">Use Cases Covered</span></div>
+            <div><span class="num">1</span><span class="lbl">Governed Visual Language</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel 03 -->
+      <div class="reel">
+        <div class="reel-media" style="aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; background:var(--panel-2);">
+          <div style="padding:40px; text-align:center;">
+            <span class="eyebrow" style="display:block; margin-bottom:18px;">Direction &amp; Mentorship</span>
+            <p style="font-family:var(--font-display); font-style:italic; font-size:20px; color:var(--paper-dim); max-width:34ch; margin:0 auto;">Leading a team of three through daily production, quality control, and craft development.</p>
+          </div>
+        </div>
+        <div class="reel-copy">
+          <span class="reel-tag">Reel 03 — Creative Direction</span>
+          <h3 class="reel-title">Modular Production System &amp; Team Direction</h3>
+          <span class="reel-role">Team leadership · Scalable systems · AI-assisted workflows</span>
+          <p>Directed a team of three designers, setting creative vision and holding quality control across a daily output that could easily fracture under speed. Built the template system underneath that direction — locked structural zones, flexible content zones — so consistency didn't depend on any one person's hand.</p>
+          <p>Integrated AI-assisted workflows into daily production, accelerating turnaround without lowering the craft bar, and maintained the team's graphics library so the system stayed teachable, not just usable.</p>
+          <div class="reel-stats">
+            <div><span class="num">03</span><span class="lbl">Designers Directed</span></div>
+            <div><span class="num">1</span><span class="lbl">Team Graphics Library Built</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel 04 -->
+      <div class="reel reverse">
+        <div class="reel-media gallery">
+          <img src="img/sign in 1.png" alt="Mood app main events browse screen with event photography and ticket cards">
+          <img src="img/your account.png" alt="Mood app selected event detail page with editorial copy and related events">
+          <img src="img/main events.png" alt="Mood app sign in, sign up, code verification, and account confirmation screens">
+          <img src="img/selected event.png" alt="Mood app order summary checkout form and purchase confirmation screen">
+	  <img src="img/12 - your events.png" alt="Mood app sign in, sign up, code verification, and account confirmation screens">
+          <img src="img/14 - ticket.png" alt="Mood app order summary checkout form and purchase confirmation screen">
+        </div>
+        <div class="reel-copy">
+          <span class="reel-tag">Reel 04 — Digital Product</span>
+          <h3 class="reel-title">Designing for Mood</h3>
+          <span class="reel-role">End-to-end app interface · Graduate research project</span>
+          <p>An interface system for a music venue and event space, built to carry the atmosphere of the room — nightlife, sound, energy — through every functional screen, including the ones nobody wants to linger on. A black card system floats on a signature warm-to-dark gradient, holding account creation, event discovery, and checkout inside one continuous visual language.</p>
+          <p>The real test wasn't the browse screen. It was whether the brand still felt like itself by the time someone reached the card number field.</p>
+          <div class="reel-stats">
+            <div><span class="num">6+</span><span class="lbl">Screens Designed</span></div>
+            <div><span class="num">1</span><span class="lbl">Unified System</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Process</h2>
+        <span class="eyebrow">Systems Thinking</span>
+      </div>
+      <div class="process-grid">
+        <div class="process-copy">
+          <p>Graduate research in digital design systems and UX reframed how I approach every project — not as a single deliverable, but as a structure that has to survive contact with new contexts, new contributors, and new formats.</p>
+          <p>Before I open a file, I test the same question against the brief: does this still hold up when the context changes? A template that only works once isn't a system — it's a one-off wearing a system's clothes.</p>
+          <ul class="process-list">
+            <li><span class="pl-code">01</span><span class="pl-text">Ground the system in a fixed grid and type scale before any single asset is designed.</span></li>
+            <li><span class="pl-code">02</span><span class="pl-text">Lock structural zones; leave content zones flexible enough for a team to move fast inside them.</span></li>
+            <li><span class="pl-code">03</span><span class="pl-text">Document the logic, not just the file — so the system is teachable, not just usable.</span></li>
+            <li><span class="pl-code">04</span><span class="pl-text">Stress-test across at least two unrelated contexts before calling it finished.</span></li>
+          </ul>
+        </div>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- POV: ON AI -->
+  <section id="pov">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">On AI</h2>
+        <span class="eyebrow">02:05 — Talking Point</span>
+      </div>
+
+      <h3 class="pov-head">AI can generate.<br>It can't decide.</h3>
+      <p class="pov-body">I've used AI in production for years — Firefly for concepting, generative tools for data visualization, AI-assisted workflows that cut my team's turnaround time. None of it replaced the job. It moved the job. When a graphic has to be on air in ninety seconds, the tool doesn't decide what to build, whether it reads at a glance, or whether it's actually true to the story. I do. That's what six years on a live show taught me, and it's the part of this work that doesn't automate.</p>
+
+      <div class="pov-grid">
+        <div>
+          <h4>What I Use AI For</h4>
+          <ul>
+            <li>First-pass concepting and variation</li>
+            <li>Data-to-visual drafts under deadline</li>
+            <li>Production-ready template generation</li>
+            <li>Routine asset resizing and export</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What I Bring as a Designer</h4>
+          <ul>
+            <li>Ensuring that the graphic tells the truth of the story</li>
+            <li>Knowing what resonates with people</li>
+            <li>Taste — knowing what to cut</li>
+            <li>Owning the call when it's wrong and fixing it on the fly</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="pov-close">For me, that's the difference between directing AI and being replaced by it.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">About</h2>
+        <span class="eyebrow">Leadership &amp; Craft</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>Leading design, for me, is as much about people as it is about pixels. I've spent the last several years directing a team of designers — setting creative vision, mentoring craft, and holding quality steady across high-volume, high-pressure work.</p>
+          <p>That leadership is grounded in genuine passion: I care deeply about design done well, and I care just as much about building designers who can do it themselves. My graduate research in digital design systems and UX now shapes how I think about growth — both a system's and a team's — and I bring that same rigor to every project and every person I mentor.</p>
+          <p class="about-philosophy">Good design should feel inevitable, not designed.</p>
+        </div>
+        <div class="about-skills">
+          <div class="skills-block">
+            <h4>Visual Identity</h4>
+            <ul>
+              <li>Brand systems &amp; documentation</li>
+              <li>Typography &amp; color theory</li>
+              <li>Art direction</li>
+            </ul>
+          </div>
+          <div class="skills-block">
+            <h4>Digital &amp; Editorial</h4>
+            <ul>
+              <li>Interface design (UI/UX)</li>
+              <li>Broadcast &amp; motion graphics</li>
+              <li>Editorial &amp; campaign design</li>
+            </ul>
+          </div>
+          <div class="skills-block">
+            <h4>Leadership</h4>
+            <ul>
+              <li>Team direction &amp; mentorship</li>
+              <li>Stakeholder collaboration</li>
+              <li>Quality control at scale</li>
+            </ul>
+          </div>
+          <div class="skills-block">
+            <h4>Tools</h4>
+            <ul>
+              <li>Figma, Adobe Creative Suite</li>
+              <li>Adobe Firefly, Claude, generative AI workflows</li>
+              <li>HTML / CSS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2 class="contact-title"><a href="mailto:keianabrooksvisuals@gmail.com">keianabrooksvisuals@gmail.com</a></h2>
+    <div class="contact-row">
+      <div class="contact-links">
+        <a href="tel:5405326557">540.532.6557</a>
+        <a href="https://kbportfolio.com">kbportfolio.com</a>
+      </div>
+      <span class="copyright">© 2026 Keiana Brooks. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function tick(){
+    var el = document.getElementById('clock');
+    if(!el) return;
+    var d = new Date();
+    var h = String(d.getHours()).padStart(2,'0');
+    var m = String(d.getMinutes()).padStart(2,'0');
+    var s = String(d.getSeconds()).padStart(2,'0');
+    el.textContent = h + ':' + m + ':' + s;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
